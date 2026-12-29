@@ -1,0 +1,42 @@
+#include "ui.h"
+#include <QtWidgets/QApplication>
+#include <QtCore/QElapsedTimer>
+#include <QtCore/QThread>
+#include <iostream>
+using namespace doctor;
+#define CHECK(x) do{if(!(x)){std::cerr<<"FAIL line "<<__LINE__<<": " #x "\n";return 1;}}while(0)
+static void settle(){for(int i=0;i<12;++i)QApplication::processEvents();}
+static void waitEvents(int ms){QElapsedTimer t;t.start();while(t.elapsed()<ms){QApplication::processEvents();QThread::msleep(8);}settle();}
+static void pointer(QWidget &w,QEvent::Type type,QPoint global,Qt::MouseButton trigger,Qt::MouseButtons buttons){QMouseEvent e(type,QPointF(w.mapFromGlobal(global)),QPointF(global),trigger,buttons,Qt::NoModifier);QApplication::sendEvent(&w,&e);}
+static void key(QWidget &w,Qt::Key k){QKeyEvent e(QEvent::KeyPress,k,k==Qt::Key_Up||k==Qt::Key_Down?Qt::AltModifier:Qt::NoModifier);QApplication::sendEvent(&w,&e);}
+static int idx(const QString &key){for(size_t n=0;n<favoriteSpecs.size();++n)if(QLatin1String(favoriteSpecs[n].key)==key)return int(n);return -1;}
+int main(int argc,char **argv){
+ QApplication app(argc,argv);DoctorDock dock;dock.resize(730,1000);Settings s;s.controlsCollapsed=true;s.compact=true;s.compactMetrics=CompactDefault|favoriteBit(1);s.enabledMetrics=MetricAll&~MetricDisk;s.compactOrder=defaultDisplayOrder();dock.setSettings(s);dock.show();dock.setRunning(true);
+ QVector<Sample> samples;for(int n=0;n<12;++n){Sample x;x.elapsedMs=n*1000;x.values={{"fps",60.},{"frame_ms_avg",16.66},{"bitrate_kbps",6000.},{"render_lag_pct",.25},{"system_cpu_pct",31.2},{"system_gpu_pct",43.4},{"mic_peak_dbfs",-19.2},{"ram_load_pct",53.3},{"system_net_down_mbps",78.2}};samples.append(x);}dock.updateView(samples,{},11000,10);settle();
+ auto *grid=dock.findChild<QGridLayout*>("doctorMetricGrid");auto *scroll=dock.findChild<QScrollArea*>("doctorMainScroll");auto *ghost=dock.findChild<QLabel*>("doctorCompactDragGhost");auto *picker=dynamic_cast<OrderPicker*>(dock.findChild<QWidget*>("doctorCompactOrderPicker"));CHECK(grid&&scroll&&ghost&&picker&&ghost->isHidden()&&ghost->testAttribute(Qt::WA_TransparentForMouseEvents));
+ auto card=[&](int at){return dynamic_cast<ui_detail::MetricCard*>(grid->itemAt(at)->widget());};
+ auto order=[&]{QVector<int> v;for(int i=0;i<grid->count();++i)v.append(idx(card(i)->property("doctorMetricKey").toString()));return v;};
+ auto center=[](QWidget *w){return w->mapToGlobal(w->rect().center());};
+ auto *first=card(0),*second=card(1);CHECK(first&&second&&first->isCompact()&&second->isCompact()&&first->compactDragHandle()->isVisible()&&second->compactDragHandle()->isVisible()&&!first->dragHandle()->isVisible());CHECK(!first->findChild<QPushButton*>("doctorCompactDragHandle")&&!first->findChild<QPushButton*>("doctorCardDragHandle"));CHECK(first->compactDragHandle()->focusPolicy()==Qt::StrongFocus&&first->compactDragHandle()->cursor().shape()==Qt::OpenHandCursor);CHECK(first->y()==second->y()&&first->x()!=second->x());
+ auto initial=order();CHECK(initial.size()>=4);const int srcIndex=initial[0],dstIndex=initial[1];auto *firstGraph=first->graph(),*secondGraph=second->graph();CHECK(firstGraph->count()==12&&secondGraph->count()==12&&firstGraph->minimumHeight()==firstGraph->compactIntrinsicPlotHeight()&&firstGraph->maximumHeight()==firstGraph->minimumHeight()&&firstGraph->height()==firstGraph->minimumHeight()&&firstGraph->height()>=28);
+ int changes=0;Settings got;dock.onSettingsChanged=[&](Settings v){++changes;got=v;};
+ scroll->ensureWidgetVisible(first->compactDragHandle(),0,8);settle();auto *grip=first->compactDragHandle();auto *title=first->findChild<QLabel*>("metricTitle");CHECK(title&&title->cursor().shape()==Qt::OpenHandCursor);pointer(*title,QEvent::MouseButtonPress,center(title),Qt::LeftButton,Qt::LeftButton);pointer(*title,QEvent::MouseMove,center(second),Qt::NoButton,Qt::LeftButton);settle();CHECK(changes==0&&ghost->isVisible()&&first->property("compactDragSource").toBool()&&second->property("compactDragTarget").toBool());
+ auto x=samples.last();x.elapsedMs=12000;x.values["fps"]=57.2;x.values["frame_ms_avg"]=17.25;samples.append(x);dock.updateView(samples,{},12000,10);settle();CHECK(first->graph()==firstGraph&&second->graph()==secondGraph&&firstGraph->count()==13&&secondGraph->count()==13&&ghost->isVisible());
+ const auto out=qEnvironmentVariable("DOCTOR_COMPACT_DRAG_SCREENSHOTS");if(!out.isEmpty())CHECK(dock.grab().save(out+"/UI-compact-graph-drag-preview.png"));
+ pointer(*title,QEvent::MouseButtonRelease,center(second),Qt::LeftButton,Qt::NoButton);settle();CHECK(changes==1&&order()[0]==dstIndex&&order()[1]==srcIndex&&ghost->isHidden()&&!first->property("compactDragSource").toBool()&&!second->property("compactDragTarget").toBool());
+ CHECK(got.compactMetrics==s.compactMetrics&&got.enabledMetrics==s.enabledMetrics&&got.overviewOrder==s.overviewOrder&&got.expandedOrder==s.expandedOrder&&got.favoriteOrder==s.favoriteOrder&&got.compactOrder==picker->selectionOrder()&&settingsFromJson(settingsJson(got)).compactOrder==got.compactOrder);
+ // Both unchecked and selected-but-disabled metrics keep their exact slots.
+ quint64 visible=0;for(int n:initial)visible|=favoriteBit(size_t(n));for(qsizetype i=0;i<s.compactOrder.size();++i)if(!(visible&favoriteBit(size_t(s.compactOrder[i]))))CHECK(got.compactOrder[i]==s.compactOrder[i]);
+ if(!out.isEmpty())CHECK(dock.grab().save(out+"/UI-compact-graphs-reordered.png"));
+ CHECK(first->graph()==firstGraph&&firstGraph->count()==13);key(*grip,Qt::Key_Up);settle();CHECK(changes==2&&order()==initial);
+ auto *value=first->findChild<QLabel*>("metricValue");CHECK(value&&value->cursor().shape()==Qt::OpenHandCursor);pointer(*value,QEvent::MouseButtonPress,center(value),Qt::LeftButton,Qt::LeftButton);pointer(*value,QEvent::MouseMove,center(second),Qt::NoButton,Qt::LeftButton);key(*grip,Qt::Key_Escape);pointer(*value,QEvent::MouseButtonRelease,center(second),Qt::LeftButton,Qt::NoButton);settle();CHECK(changes==2&&ghost->isHidden()&&order()==initial);
+ // One-column grid and autoscroll: pointer stays near viewport edge; timer
+ // scrolls while held and target is recomputed under the same pointer.
+ dock.resize(280,620);settle();first=card(0);second=card(1);CHECK(first->x()==second->x()&&first->y()!=second->y());grip=first->compactDragHandle();value=first->findChild<QLabel*>("metricValue");scroll->ensureWidgetVisible(grip,0,8);settle();auto *vp=scroll->viewport();auto *bar=scroll->verticalScrollBar();const int beforeScroll=bar->value();const QPoint edge=vp->mapToGlobal(QPoint(vp->width()/2,vp->height()-2));
+ pointer(*value,QEvent::MouseButtonPress,center(value),Qt::LeftButton,Qt::LeftButton);pointer(*value,QEvent::MouseMove,edge,Qt::NoButton,Qt::LeftButton);waitEvents(320);CHECK(bar->value()>beforeScroll&&changes==2);
+ ui_detail::MetricCard *target=nullptr;for(int i=grid->count()-1;i>=1;--i){auto *c=card(i);if(vp->rect().contains(vp->mapFromGlobal(center(c)))){target=c;break;}}CHECK(target);const auto targetIndex=idx(target->property("doctorMetricKey").toString());pointer(*value,QEvent::MouseMove,center(target),Qt::NoButton,Qt::LeftButton);pointer(*value,QEvent::MouseButtonRelease,center(target),Qt::LeftButton,Qt::NoButton);settle();CHECK(changes==3&&!ghost->isVisible()&&order().indexOf(srcIndex)==initial.indexOf(targetIndex)&&firstGraph->count()==13&&first->graph()==firstGraph);
+ // Clicking ordinary graph body remains inspector behavior, never a reorder.
+ auto *graph=first->graph();const auto local=graph->rect().center();QMouseEvent click(QEvent::MouseButtonPress,QPointF(local),QPointF(graph->mapToGlobal(local)),Qt::LeftButton,Qt::LeftButton,Qt::NoModifier);QApplication::sendEvent(graph,&click);settle();CHECK(changes==3&&graph->inspectionTime().has_value());key(*graph,Qt::Key_Escape);settle();CHECK(!graph->inspectionTime());
+ dock.findChild<QPushButton*>("doctorExpanded")->click();settle();CHECK(!grip->isVisible()&&order().size()>=1&&changes==4);dock.findChild<QPushButton*>("doctorCompact")->click();settle();CHECK(changes==5&&first->compactDragHandle()->isVisible()&&first->graph()==firstGraph&&firstGraph->count()==13&&got.compactOrder==picker->selectionOrder());
+ std::cout<<"PASS actual native compact graph card drag: no visual grip, actual title/value drag, 2/1 columns, fixed compact plot, ghost/target feedback, live graph continuity, exact one persistence callback, unchecked + disabled slots preserved, picker synced, Alt arrow reorder, Escape cancellation, edge autoscroll, graph inspector distinct, expanded mode independent. No OBS.\n";
+}

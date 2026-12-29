@@ -1,0 +1,16 @@
+/sdk/
+/build*/
+/release/
+/installer/dist/
+/installer/src/payload.dat
+/installer/src/installer.ps1
+/installer/src/core-generated.ps1
+*.obj
+*.res
+*.pdb
+*.exp
+*.lib
+*.log
+.vs/
+CMakeCache.txt
+CMakeFiles/

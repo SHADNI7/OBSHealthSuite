@@ -1,0 +1,204 @@
+OBS Stability Doctor • by SHADNI
+МОНИТОРИНГ В РЕАЛЬНОМ ВРЕМЕНИ: Критично
+Сводка и счетчики — с момента включения мониторинга; сырые наблюдения — последние 120; рекомендации — последние 25 секунд. Мониторинг не запускает формальный тест.
+2026-01-01T12:00:00.000Z — н/д
+Длительность, мс: 12000
+Наблюдений: 12; пропущено старых сырых: 0; лимит сырых: 120
+
+Среда
+configured_fps: 60
+obs_version: 33.0.3
+os: Windows — DEMO
+scene: Пример сцены
+synthetic: Да
+
+Параметры
+compact: Да
+enabledMetrics: 255
+fontFamily: 
+fontPointSize: 10
+live: Да
+metricMaskVersion: 2
+minutes: 0
+mode: obs
+sample_interval_ms: 1000
+theme: cyan
+
+Покрытие выбранных групп
+latest_measured_groups: 8
+selected_groups: 8
+selection_fixed_for_observation: Да
+total_groups: 8
+
+Сводка с включения мониторинга (min / avg / max; валидно / н/д)
+Объёмы памяти здесь показаны в десятичных ГБ; в сыром JSON поля *_gib сохраняют двоичные GiB.
+Аудиобуфер, мс: н/д / н/д / н/д ; 0 / 12
+Частота аудио OBS, Гц: 48000 / 48000 / 48000 ; 12 / 0
+Факт битрейта трансляции, кбит/с: 3900 / 5154.16667 / 6050 ; 12 / 0
+Диски _Total, активность %: 24 / 54 / 96 ; 12 / 0
+Средняя задержка I/O, мс: 3 / 24.6666667 / 55 ; 12 / 0
+Текущая очередь дисков, запросы: 0.2 / 2.61666667 / 6 ; 12 / 0
+Чтение дисков, МБ/с: 42 / 42 / 42 ; 12 / 0
+Запись дисков, МБ/с: 25 / 64.5833333 / 120 ; 12 / 0
+Пропуски кодирования за интервал: 0 / 0 / 0 ; 12 / 0
+Encoding lag, %: 0 / 0 / 0 ; 12 / 0
+Кадры кодирования за интервал: 60 / 60 / 60 ; 12 / 0
+FPS OBS: 48 / 55 / 60 ; 12 / 0
+1% Low видеотиков, FPS (окно): 52 / 52 / 52 ; 10 / 2
+Средний интервал видеотика, мс: 16.7 / 18.9083333 / 22 ; 12 / 0
+Макс. интервал видеотика, мс: 20 / 47.0833333 / 85 ; 12 / 0
+GPU 3D OBS, %: 68 / 79.6666667 / 96 ; 12 / 0
+Потери сети за интервал: 0 / 0.416666667 / 1 ; 12 / 0
+Network dropped frames, %: 0 / 0.695833333 / 1.67 ; 12 / 0
+Кадры сети за интервал: 60 / 60 / 60 ; 12 / 0
+CPU OBS, %: 18 / 20.5 / 24 ; 12 / 0
+Доступная RAM, ГБ: 1.39586437 / 8.09780292 / 12.8849019 ; 12 / 0
+Лимит commit, ГБ: 51.5396076 / 51.5396076 / 51.5396076 ; 12 / 0
+CommitTotal/CommitLimit, %: 62 / 75.75 / 95 ; 12 / 0
+Выделено commit, ГБ: 31.9545567 / 39.0412527 / 48.9626272 ; 12 / 0
+Физическая RAM системы, %: 62 / 75.3333333 / 94 ; 12 / 0
+Page Reads/sec, запросов/с: 1 / 63.0833333 / 150 ; 12 / 0
+Всего RAM, ГБ: 34.3597384 / 34.3597384 / 34.3597384 ; 12 / 0
+Пропуски рендера за интервал: 0 / 0.833333333 / 2 ; 12 / 0
+Render lag, %: 0 / 1.3875 / 3.33 ; 12 / 0
+Кадры рендера за интервал: 60 / 60 / 60 ; 12 / 0
+CPU системы, %: 61 / 72.25 / 88 ; 12 / 0
+Целевой битрейт, кбит/с: 6000 / 6000 / 6000 ; 12 / 0
+Температура, °C: н/д / н/д / н/д ; 0 / 12
+
+Счетчики с включения мониторинга
+encode_loss_pct: 0
+encode_lost: 0
+encode_paired_intervals: 12
+encode_paired_lost: 0
+encode_paired_total: 720
+encode_total: 720
+network_loss_pct: 0.694444444
+network_lost: 5
+network_paired_intervals: 12
+network_paired_lost: 5
+network_paired_total: 720
+network_total: 720
+render_loss_pct: 1.38888889
+render_lost: 10
+render_paired_intervals: 12
+render_paired_lost: 10
+render_paired_total: 720
+render_total: 720
+
+Текущие и недавние рекомендации (25 секунд)
+[CRITICAL] Железо / GPU ×5
+Что видно: Измеренный 3D GPU счётчик OBS: 96.0%.
+Возможная причина: GPU engine близок к насыщению, возможна конкуренция игры и OBS; не обязательно весь GPU использован на столько.
+Что проверить: Сравните GPU 3D/Video Encode, render lag; проверьте лимит FPS игры, масштаб рендера и источник захвата.
+Рекомендация: Ограничьте FPS игры немного ниже предела GPU или уменьшите настройки графики/OBS в отдельном тесте. Проверьте официальный драйвер и охлаждение.
+Риск: Снижение графики/FPS влияет на игровой и визуальный опыт; обновление драйвера может требовать перезапуска и отката.
+Последнее наблюдение, мс с включения: 12000
+
+[CRITICAL] OBS / рендер ×5
+Что видно: Пропуски рендера: 3.33% за интервал.
+Возможная причина: GPU/CPU не успевает обработать кадр, возможны тяжёлые источники или фильтры. Причина не измерена напрямую.
+Что проверить: Сравните загрузку GPU/CPU, время кадра и статистику OBS на одной сцене. Проверьте браузерные источники, захват игры/экрана, фильтры, оверлеи и FPS.
+Рекомендация: В тестовой копии сцены временно отключайте по одному тяжёлому источнику. Попробуйте ограничить FPS игры, затем сравнить; при необходимости снизить базовое/выходное разрешение или FPS OBS.
+Риск: Снижение FPS/разрешения влияет на качество. Отключение источника может убрать контент. Не менять рабочую сцену во время эфира.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] Сеть / битрейт ×3
+Что видно: Факт 3900 кбит/с, цель 6000 кбит/с; ниже 80% в 5 последовательных интервалах.
+Возможная причина: Возможны congestion, динамический bitrate или переменный режим качества; при VBR отклонение от цели может быть штатным.
+Что проверить: Проверьте режим управления bitrate, network drops, congestion, upload и ingest. Убедитесь, что измеряется именно активная трансляция.
+Рекомендация: При подтверждённых сетевых потерях протестируйте устойчивый меньший bitrate и Ethernet. Не менять encoder/битрейт на основании одного графика.
+Риск: Меньший bitrate ухудшает детализацию; тест скорости может загрузить сеть, проводите вне эфира.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] Сеть / битрейт ×2
+Что видно: Колебания фактического bitrate за 8–10 интервалов: 21.6% (коэффициент вариации).
+Возможная причина: Нестабильная отправка или нормальная динамическая регулировка/VBR в зависимости от контента.
+Что проверить: Сопоставьте режим bitrate, congestion, reconnect, dropped frames; проверьте, повторяется ли на той же сцене.
+Рекомендация: Сравните одинаковый тест с устойчивым соединением и допустимым CBR/настройками сервиса; менять только одну переменную.
+Риск: CBR/bitrate меняет качество, размер потока и совместимость; не менять автоматически.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] ПК / диски ×3
+Что видно: PDH PhysicalDisk _Total: активность 96.0% в течение нескольких выборок. Текущая очередь: 6.0. Чтение / запись: 42.0/120.0 МБ/с.
+Возможная причина: Высокая системная активность дисков может совпадать с записью OBS, загрузками, игрой или другими задачами; конкретный диск и процесс не определены.
+Что проверить: В Диспетчере задач или Мониторе ресурсов проверьте конкретный диск, задержку, свободное место и фоновые операции. Сопоставьте время с фризами OBS.
+Рекомендация: Проверьте тестовую запись в отдельной копии на другом подходящем диске, завершите ненужные загрузки вручную и сравните. Проверьте здоровье накопителя штатной утилитой производителя.
+Риск: Не отключайте антивирус, файл подкачки или защиту записи. Перенос записи меняет путь и доступное место; сначала проверьте место и тестовый результат.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] ПК / диски ×3
+Что видно: Средняя задержка операций PhysicalDisk _Total: 55.0 мс при измеренном I/O в нескольких выборках.
+Возможная причина: Возможна конкуренция за накопитель или медленная обработка I/O. 40 мс — ориентир скрининга, не универсальная граница для всех накопителей.
+Что проверить: Сопоставьте задержку конкретного диска с активностью, чтением/записью и временем фризов. Проверьте диск назначения записи отдельно.
+Рекомендация: Сравните запись с меньшей фоновой нагрузкой или на подходящем другом накопителе. При повторении задержек проверьте состояние накопителя.
+Риск: Не меняйте драйверы и параметры кэширования во время эфира; диагностика не устанавливает неисправность накопителя.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] OBS / Windows ×5
+Что видно: Максимальный наблюдённый интервал видеотика: 85.00 мс; ожидаемый интервал 16.67 мс.
+Возможная причина: Паузы в видеоконвейере. Возможны GPU/CPU, захват, browser source, оверлей, фоновые приложения. Не доказательство причины или времени GPU.
+Что проверить: Сопоставьте с GPU/CPU, render/skipped frames и сменой сцен. Сравните один тест без необязательного Game Bar/DVR, сторонних оверлеев, лишних браузеров и с актуальным драйвером.
+Рекомендация: Менять по одному фактору. Game Mode и HAGS сравнивайте только по измерению (HAGS может требовать перезагрузки). Не отключайте защиты Windows ради общей производительности.
+Риск: Отключение оверлея может лишить функций; HAGS/драйвер меняет совместимость, требует перезапуска. Не отключать VBS/Core Isolation/Memory Integrity или антивирус без оценки безопасности.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] Сеть ×5
+Что видно: Потерянные кадры выходного потока: 1.67% за интервал.
+Возможная причина: Поток не успевает отправлять данные; возможны недостаточный upload, Wi-Fi, VPN, перегрузка маршрута/ingest. Это не измерение IP-пакетов.
+Что проверить: Сравните битрейт, congestion и переподключения. Измерьте устойчивый upload отдельно от эфира. Проверьте другой ingest и кабель Ethernet вместо Wi-Fi.
+Рекомендация: Снизьте целевой bitrate до стабильно доступного upload, прекратите конкурирующие отправки или проверьте другой ingest в тестовом сеансе. Сравните без VPN только если это разрешено политикой сети.
+Риск: Изменение bitrate снижает качество; смена ingest/VPN может прервать связь или изменить приватность. Не менять маршрут во время эфира.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] ПК / память ×3
+Что видно: Системный CommitTotal / CommitLimit: 95.0% несколько выборок подряд (не процент физической RAM).
+Возможная причина: Система близка к лимиту выделенной виртуальной памяти; возможны неудачные выделения и нестабильность при дополнительной нагрузке.
+Что проверить: В Диспетчере задач проверьте выделенную память, доступный диск и настройки системного файла подкачки; отдельно оцените физическую RAM.
+Рекомендация: Снизьте ненужную нагрузку, сравните тест и оставьте управление файлом подкачки Windows. При постоянном давлении разберитесь с потреблением памяти.
+Риск: Не отключайте и не уменьшайте файл подкачки ради FPS; это может уменьшить commit limit и привести к сбоям.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] ПК / память ×3
+Что видно: Физическая RAM системы: 94.0%, доступно 1.40 ГБ несколько выборок подряд. Page Reads/sec: 150.0 (дисковые запросы чтения для hard faults, не только pagefile).
+Возможная причина: Мало доступной физической памяти; Windows может чаще обращаться к диску. Это системная оценка, а не измерение потребления или FPS игры.
+Что проверить: Проверьте память и commit в Диспетчере задач, а hard faults — в Мониторе ресурсов; сопоставьте их с моментом фриза.
+Рекомендация: Закройте вручную только ненужные известные приложения, уменьшите одновременно открытые тяжёлые задачи и сравните новый замер. При постоянном давлении оцените достаточность RAM.
+Риск: Не завершайте системные/неизвестные процессы и не отключайте файл подкачки; это может вызвать сбои.
+Последнее наблюдение, мс с включения: 12000
+
+[WARNING] Windows / CPU ×5
+Что видно: Системный CPU: 88.0%.
+Возможная причина: Система загружена; нет доказательства, что именно OBS или конкретное приложение вызвало нагрузку.
+Что проверить: Проверьте диспетчер задач, фоновые обновления, браузер, игру и план питания. Сопоставьте с CPU OBS.
+Рекомендация: Закройте только ненужные доверенные приложения после сохранения работы; сравните план питания на подключённой сети. Антивирус оставить включённым; проверку расписания сканирования делать через его штатные средства.
+Риск: Закрытие приложений может потерять данные, активный план увеличивает расход энергии/нагрев. Не отключать защиту, VBS/Memory Integrity и не создавать широкие исключения.
+Последнее наблюдение, мс с включения: 12000
+
+[INFO] Событие ×1
+Что видно: Демонстрационное событие — изменение нагрузки (не реальные данные OBS).
+Возможная причина: Совпадение по времени не устанавливает причину лагов.
+Что проверить: Сравните таймкод события со скачками FPS, CPU, frame time и потерями.
+Рекомендация: Повторите одинаковый тест изменив только один наблюдаемый фактор.
+Риск: Не прекращайте работу неизвестных процессов и не меняйте системные параметры автоматически.
+Последнее наблюдение, мс с включения: 8000
+
+Недоступные метрики (последняя причина)
+audio_buffer_ms: Текущая заполненность буфера недоступна.
+temperature_c: Нет надёжного датчика.
+
+Диагностика только наблюдает. Причины вероятны, не доказаны. Не изменяйте рабочий эфир или защиту Windows автоматически. Сравнивайте один фактор за раз.
+
+Последние 120 сырых наблюдений (JSON):
+{"elapsed_ms":1000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":6050,"disk_active_pct":24,"disk_latency_ms":3,"disk_queue_depth":0.2,"disk_read_mbps":42,"disk_write_mbps":25,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":60,"fps_1low":null,"frame_ms_avg":16.7,"frame_ms_max":20,"gpu_3d_pct":68,"network_drop_delta":0,"network_drop_pct":0,"network_total_delta":60,"obs_cpu_pct":18,"ram_available_gib":12,"ram_commit_limit_gib":48,"ram_commit_pct":62,"ram_commit_total_gib":29.76,"ram_load_pct":62,"ram_page_reads_per_sec":1,"ram_total_gib":32,"render_lag_delta":0,"render_lag_pct":0,"render_total_delta":60,"system_cpu_pct":61,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":2000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":6050,"disk_active_pct":24,"disk_latency_ms":3,"disk_queue_depth":0.2,"disk_read_mbps":42,"disk_write_mbps":25,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":60,"fps_1low":null,"frame_ms_avg":16.7,"frame_ms_max":20,"gpu_3d_pct":68,"network_drop_delta":0,"network_drop_pct":0,"network_total_delta":60,"obs_cpu_pct":18,"ram_available_gib":12,"ram_commit_limit_gib":48,"ram_commit_pct":62,"ram_commit_total_gib":29.76,"ram_load_pct":62,"ram_page_reads_per_sec":1,"ram_total_gib":32,"render_lag_delta":0,"render_lag_pct":0,"render_total_delta":60,"system_cpu_pct":61,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":3000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":6050,"disk_active_pct":24,"disk_latency_ms":3,"disk_queue_depth":0.2,"disk_read_mbps":42,"disk_write_mbps":25,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":60,"fps_1low":52,"frame_ms_avg":16.7,"frame_ms_max":20,"gpu_3d_pct":68,"network_drop_delta":0,"network_drop_pct":0,"network_total_delta":60,"obs_cpu_pct":18,"ram_available_gib":12,"ram_commit_limit_gib":48,"ram_commit_pct":62,"ram_commit_total_gib":29.76,"ram_load_pct":62,"ram_page_reads_per_sec":1,"ram_total_gib":32,"render_lag_delta":0,"render_lag_pct":0,"render_total_delta":60,"system_cpu_pct":61,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":4000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":6050,"disk_active_pct":24,"disk_latency_ms":3,"disk_queue_depth":0.2,"disk_read_mbps":42,"disk_write_mbps":25,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":60,"fps_1low":52,"frame_ms_avg":16.7,"frame_ms_max":20,"gpu_3d_pct":68,"network_drop_delta":0,"network_drop_pct":0,"network_total_delta":60,"obs_cpu_pct":18,"ram_available_gib":12,"ram_commit_limit_gib":48,"ram_commit_pct":62,"ram_commit_total_gib":29.76,"ram_load_pct":62,"ram_page_reads_per_sec":1,"ram_total_gib":32,"render_lag_delta":0,"render_lag_pct":0,"render_total_delta":60,"system_cpu_pct":61,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":5000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":6050,"disk_active_pct":24,"disk_latency_ms":3,"disk_queue_depth":0.2,"disk_read_mbps":42,"disk_write_mbps":25,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":60,"fps_1low":52,"frame_ms_avg":16.7,"frame_ms_max":20,"gpu_3d_pct":68,"network_drop_delta":0,"network_drop_pct":0,"network_total_delta":60,"obs_cpu_pct":18,"ram_available_gib":12,"ram_commit_limit_gib":48,"ram_commit_pct":62,"ram_commit_total_gib":29.76,"ram_load_pct":62,"ram_page_reads_per_sec":1,"ram_total_gib":32,"render_lag_delta":0,"render_lag_pct":0,"render_total_delta":60,"system_cpu_pct":61,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":6000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":6050,"disk_active_pct":24,"disk_latency_ms":3,"disk_queue_depth":0.2,"disk_read_mbps":42,"disk_write_mbps":25,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":60,"fps_1low":52,"frame_ms_avg":16.7,"frame_ms_max":20,"gpu_3d_pct":68,"network_drop_delta":0,"network_drop_pct":0,"network_total_delta":60,"obs_cpu_pct":18,"ram_available_gib":12,"ram_commit_limit_gib":48,"ram_commit_pct":62,"ram_commit_total_gib":29.76,"ram_load_pct":62,"ram_page_reads_per_sec":1,"ram_total_gib":32,"render_lag_delta":0,"render_lag_pct":0,"render_total_delta":60,"system_cpu_pct":61,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":7000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":6050,"disk_active_pct":24,"disk_latency_ms":3,"disk_queue_depth":0.2,"disk_read_mbps":42,"disk_write_mbps":25,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":60,"fps_1low":52,"frame_ms_avg":16.7,"frame_ms_max":20,"gpu_3d_pct":68,"network_drop_delta":0,"network_drop_pct":0,"network_total_delta":60,"obs_cpu_pct":18,"ram_available_gib":12,"ram_commit_limit_gib":48,"ram_commit_pct":62,"ram_commit_total_gib":29.76,"ram_load_pct":62,"ram_page_reads_per_sec":1,"ram_total_gib":32,"render_lag_delta":0,"render_lag_pct":0,"render_total_delta":60,"system_cpu_pct":61,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":8000,"events":["Демонстрационное событие — изменение нагрузки (не реальные данные OBS)."],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":3900,"disk_active_pct":96,"disk_latency_ms":55,"disk_queue_depth":6,"disk_read_mbps":42,"disk_write_mbps":120,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":48,"fps_1low":52,"frame_ms_avg":22,"frame_ms_max":85,"gpu_3d_pct":96,"network_drop_delta":1,"network_drop_pct":1.67,"network_total_delta":60,"obs_cpu_pct":24,"ram_available_gib":1.3,"ram_commit_limit_gib":48,"ram_commit_pct":95,"ram_commit_total_gib":45.6,"ram_load_pct":94,"ram_page_reads_per_sec":150,"ram_total_gib":32,"render_lag_delta":2,"render_lag_pct":3.33,"render_total_delta":60,"system_cpu_pct":88,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":9000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":3900,"disk_active_pct":96,"disk_latency_ms":55,"disk_queue_depth":6,"disk_read_mbps":42,"disk_write_mbps":120,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":48,"fps_1low":52,"frame_ms_avg":22,"frame_ms_max":85,"gpu_3d_pct":96,"network_drop_delta":1,"network_drop_pct":1.67,"network_total_delta":60,"obs_cpu_pct":24,"ram_available_gib":1.3,"ram_commit_limit_gib":48,"ram_commit_pct":95,"ram_commit_total_gib":45.6,"ram_load_pct":94,"ram_page_reads_per_sec":150,"ram_total_gib":32,"render_lag_delta":2,"render_lag_pct":3.33,"render_total_delta":60,"system_cpu_pct":88,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":10000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":3900,"disk_active_pct":96,"disk_latency_ms":55,"disk_queue_depth":6,"disk_read_mbps":42,"disk_write_mbps":120,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":48,"fps_1low":52,"frame_ms_avg":22,"frame_ms_max":85,"gpu_3d_pct":96,"network_drop_delta":1,"network_drop_pct":1.67,"network_total_delta":60,"obs_cpu_pct":24,"ram_available_gib":1.3,"ram_commit_limit_gib":48,"ram_commit_pct":95,"ram_commit_total_gib":45.6,"ram_load_pct":94,"ram_page_reads_per_sec":150,"ram_total_gib":32,"render_lag_delta":2,"render_lag_pct":3.33,"render_total_delta":60,"system_cpu_pct":88,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":11000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":3900,"disk_active_pct":96,"disk_latency_ms":55,"disk_queue_depth":6,"disk_read_mbps":42,"disk_write_mbps":120,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":48,"fps_1low":52,"frame_ms_avg":22,"frame_ms_max":85,"gpu_3d_pct":96,"network_drop_delta":1,"network_drop_pct":1.67,"network_total_delta":60,"obs_cpu_pct":24,"ram_available_gib":1.3,"ram_commit_limit_gib":48,"ram_commit_pct":95,"ram_commit_total_gib":45.6,"ram_load_pct":94,"ram_page_reads_per_sec":150,"ram_total_gib":32,"render_lag_delta":2,"render_lag_pct":3.33,"render_total_delta":60,"system_cpu_pct":88,"target_kbps":6000,"temperature_c":null}}
+{"elapsed_ms":12000,"events":[],"unavailable":{"audio_buffer_ms":"Текущая заполненность буфера недоступна.","temperature_c":"Нет надёжного датчика."},"values":{"audio_buffer_ms":null,"audio_sample_rate_hz":48000,"bitrate_kbps":3900,"disk_active_pct":96,"disk_latency_ms":55,"disk_queue_depth":6,"disk_read_mbps":42,"disk_write_mbps":120,"encode_lag_delta":0,"encode_lag_pct":0,"encode_total_delta":60,"fps":48,"fps_1low":52,"frame_ms_avg":22,"frame_ms_max":85,"gpu_3d_pct":96,"network_drop_delta":1,"network_drop_pct":1.67,"network_total_delta":60,"obs_cpu_pct":24,"ram_available_gib":1.3,"ram_commit_limit_gib":48,"ram_commit_pct":95,"ram_commit_total_gib":45.6,"ram_load_pct":94,"ram_page_reads_per_sec":150,"ram_total_gib":32,"render_lag_delta":2,"render_lag_pct":3.33,"render_total_delta":60,"system_cpu_pct":88,"target_kbps":6000,"temperature_c":null}}
