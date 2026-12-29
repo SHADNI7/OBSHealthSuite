@@ -105,7 +105,7 @@ OBS Health Suite помогает следить за эфирами и запи
 ## Установка / обновление / удаление
 
 1. Закройте OBS полностью, завершив эфир/запись. Сохраните важные пользовательские пресеты и резервную копию настроек OBS.
-2. Скачайте публичный OBSHealthSuite_Setup_v1.0.9_x64_public.exe из релиза (или [готовый установщик](release-assets/OBSHealthSuite_Setup_v1.0.9_x64_public.exe)). Сверьте SHA-256 ниже. Не переносите случайные DLL из сторонних сборок.
+2. Скачайте публичный OBSHealthSuite_Setup_v1.0.9_x64_public.exe из релиза (или [готовый установщик](https://github.com/SHADNI7/OBSHealthSuite/releases/download/v1.0.9/OBSHealthSuite_Setup_v1.0.9_x64_public.exe)). Сверьте SHA-256 ниже. Не переносите случайные DLL из сторонних сборок.
 3. Запустите установщик, проверьте путь к OBS Studio 33.0.3 x64. Выберите «Обычная» или «Portable OBS». В установщике три темы: Графит, Неон и Рассвет.
 4. Если обнаружены прежние отдельные Stream Health HUD / OBS Stability Doctor, нажмите **«Удалить старые плагины»** и прочитайте подтверждение. Известные DLL сначала копируются в отдельный локальный backup с проверкой SHA; неизвестные блокируют автоматическую операцию. Сцены, профили и настройки не удаляются.
 5. Нажмите **«Установить / обновить»**. Затем запустите OBS → «Док-панели» → включите **Stream Health HUD** и **OBS Stability Doctor**.
@@ -130,7 +130,7 @@ OBS Health Suite помогает следить за эфирами и запи
 - **shared/** — общий жизненный цикл модуля и кэш совпадающих измерений.
 - **installer/src/** — установщик, строгая проверка payload и безопасные транзакции.
 - **suite-tests/**, **hud/tests/**, **plugin-source/tests/** — тесты.
-- [Архив исходников](release-assets/OBSHealthSuite_Source_v1.0.9_public.zip).
+- [Архив исходников](https://github.com/SHADNI7/OBSHealthSuite/releases/download/v1.0.9/OBSHealthSuite_Source_v1.0.9_public.zip).
 
 Из x64 Native Tools PowerShell, в отдельной рабочей копии:
 
