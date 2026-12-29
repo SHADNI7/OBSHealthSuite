@@ -134,10 +134,10 @@ actions must be carried out separately by the operator.
 Source: GPL-2.0; see LICENSE. OBS and Qt are independently licensed
 third-party dependencies and are not repackaged here.
 
-Windows V1.2 adds `doctor-system-poll-test`: it samples only system Disk/RAM
+Windows doctor-system-poll-test: it samples only system Disk/RAM
 via Windows PDH/PSAPI for approximately 3.3 seconds. It starts no OBS process,
 scene, recording or test workload and writes no files; reports valid readings
 or explicit N/A. A missing backend is not evidence that the actual sensor works.
 
-## 1.4.1 additions
-New focused fixtures cover main dock drag, 40 stable metric choices, cumulative frames and resets, warning cadence/cooldown and synchronized graph inspector, compact per-profile comparisons, retired Favorites backup, incident signal classification/frozen timeline, floating-only and independent popout pin/geometry, advanced physical disk/CPU/VRAM parser/math/selection, and ten theme palettes. Windows-specific read-only `doctor-advanced-windows-test` samples actual OS providers twice without OBS or synthetic hardware load; missing values are legitimate, not invented. `test_stream_incident_observer.cpp` is a Linux standalone mock ABI fixture against official libobs headers, not linked to the production OBS DLL.
+## Focused fixtures
+Focused fixtures cover main dock drag, 40 stable metric choices, cumulative frames and resets, warning cadence/cooldown and synchronized graph inspector, compact per-profile comparisons, retired Favorites backup, incident signal classification/frozen timeline, floating-only and independent popout pin/geometry, advanced physical disk/CPU/VRAM parser/math/selection, and ten theme palettes. Windows-specific read-only `doctor-advanced-windows-test` samples actual OS providers twice without OBS or synthetic hardware load; missing values are legitimate, not invented. `test_stream_incident_observer.cpp` is a Linux standalone mock ABI fixture against official libobs headers, not linked to the production OBS DLL.

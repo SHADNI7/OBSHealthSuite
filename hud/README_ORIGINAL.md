@@ -1,4 +1,4 @@
-# Stream Health HUD · Windows x64 · тестовая версия
+# Stream Health HUD · справочник виджетов и измерений
 
 Собрано для OBS 33.0.3 и Qt 6.11.1. DLL без цифровой подписи. Проверены Dock и показ строки в предпросмотре OBS после перезапуска. Реальный эфир не проверялся.
 
@@ -64,7 +64,10 @@ Dock сохраняет obs_data_t в секции профиля StreamHealthHU
 
 Значение -1 снимает переопределение. Для показа и скрытия используйте SetSceneItemEnabled с sceneName, sceneItemId и sceneItemEnabled. Отдельного WebSocket-сервера нет. Подключение к Streamer.bot не тестировалось.
 
-## Сборка
+## Сборка отдельного компонента
+
+Для объединённого OBS Health Suite используйте [основную инструкцию](../README_RU.md#сборка). Ниже — самостоятельная сборка компонента для разработчика.
+
 
 Нужны Windows x64, Visual Studio 2022 Build Tools с C++ и Windows SDK, CMake 3.24+, Git, curl, tar и установленная OBS 33.0.3. Из x64 Native Tools Command Prompt в каталоге проекта выполните
 
